@@ -1,4 +1,15 @@
 #include "./header/level.hpp"
+#include "iostream"
+
+/*!
+*
+*/
+std::map<char, Tile>Chara {
+    {'.',INVISIBLE_WALL},
+    {' ', BLANK},
+    {'#', WALL},
+    {'&',SPAWN},
+};
 
 /*! Returns true if the Position is inside the range of the maze
 * @param p Position (lin,col) that will be checked
@@ -28,7 +39,7 @@ Tile Level::at(Position p){
     @param p Position (lin,col) that will be changed
     @param t Tile that it will change to
 */
-void Level::set(Position p, Tile t){
+void Level::setTile(Position p, Tile t){
     if(not in_range(p)){
         throw std::out_of_range("Position out of the maze");
     }

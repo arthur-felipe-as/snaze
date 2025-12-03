@@ -1,3 +1,6 @@
+#ifndef TILES_AND_POS_HPP
+#define TILES_AND_POS_HPP
+
 /// Represents basic line, columm position
 struct Position{
     short lin, col;
@@ -14,3 +17,5 @@ enum Tile{
     SNAKE_BODY,
     SNAKE_TAIL,
 };
+
+#endif
