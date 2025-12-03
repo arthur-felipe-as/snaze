@@ -5,8 +5,9 @@ bool SnakeGame::read_file(std::string path){
     std::ifstream file(path);    
     std::string line{};
     std::string algarism = "1234567890";
+    int index{};
     while(getline(file,line)){
-        int index{};
+        
         
         bool reading_maze = true;
         //Checks if first character is a number
@@ -25,7 +26,16 @@ bool SnakeGame::read_file(std::string path){
                 i++;
                 new_number += line[i];
             }
-
+            new_level.set_height(std::stoi(new_number));
+            while(line[i] == ' '){
+                i++;
+            }
+            new_number = "";
+            while(line[i] != ' '){
+                i++;
+                new_number += line[i];
+            }
+            new_level.set_height(std::stoi(new_number));
         }
         
     }

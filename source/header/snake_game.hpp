@@ -1,6 +1,6 @@
 #include "level.hpp"
 #include <vector>
-#include "tiles_and_pos.hpp"
+#include <string>
 
 class SnakeGame{
     std::vector<Level> playable_levels;

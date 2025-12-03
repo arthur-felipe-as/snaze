@@ -1,7 +1,7 @@
 #include <array>
 #include <map>
 #include "tiles_and_pos.hpp"
-
+#include <stdexcept>
 
 std::map<char, Tile>Chara {
     {'.',INVISIBLE_WALL},
