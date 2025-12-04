@@ -10,11 +10,7 @@ int main(int argc, char* argv[]) {
   // SnazeSimulation is a singleton.
  // SnazeSimulation::initialize(argc, argv);
   // The Game Loop.
-  // while (not SnazeSimulation::is_over()) {
-  //   SnazeSimulation::process_events();
-  //   SnazeSimulation::update();
-  //   SnazeSimulation::render();
-  // }
+ 
 
   std::pair<user::CLIParseExitCode, user::RunningOptions> args = user::parse_cli(argc, argv);
 
@@ -32,6 +28,11 @@ int main(int argc, char* argv[]) {
     SnakeGame snk;
     snk.read_file(args.second.file_path);
     
+  //    while (!false) {
+  //   SnazeSimulation::process_events();
+  //   SnazeSimulation::update();
+  //   SnazeSimulation::render();
+  // }
 
   return 0;
 
