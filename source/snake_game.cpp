@@ -1,14 +1,20 @@
 #include "./header/snake_game.hpp"
 #include <fstream>
+#include <iostream>
 
-
+std::map<char, Tile>Chara {
+    {'.',INVISIBLE_WALL},
+    {' ', BLANK},
+    {'#', WALL},
+    {'&',SPAWN},
+};
 
 /**
 * @brief Reads a Snaze input file into a vector of Boards.
 * @param path Path to the input file
 * @return Vector of Levels(boards) from the file
 */
-std::vector<Level> SnakeGame::read_file(std::string path) {
+bool SnakeGame::read_file(std::string path) {
 
     std::ifstream file(path);
     std::string line;
@@ -30,7 +36,7 @@ std::vector<Level> SnakeGame::read_file(std::string path) {
             reading_maze = false;
 
             if (cont_pos != 0) {
-                result.push_back(level);
+                playable_levels.push_back(level);
             }
 
             cont_pos = 0;
@@ -56,12 +62,11 @@ std::vector<Level> SnakeGame::read_file(std::string path) {
 
             int height = std::stoi(h);
             int width  = std::stoi(w);
-
-            if (height < level.max_dimension)
-                level.set_height(height);
-
-            if (width < level.max_dimension)
-                level.set_width(width);
+            if(level.set_height(height) == false or level.set_width(width) == false){
+                std::cout << "Height or width outside of valid range\n";
+                return false;
+            }
+                
         }
 
       
@@ -79,8 +84,12 @@ std::vector<Level> SnakeGame::read_file(std::string path) {
         }
     }
 
-    if (cont_pos != 0)
-        result.push_back(level);
+    if (cont_pos != 0){
+        playable_levels.push_back(level);
+    }
+    original_levels = playable_levels;
+        
 
-    return result;
+    
+    return true;
 }

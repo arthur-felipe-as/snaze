@@ -1,15 +1,6 @@
 #include "./header/level.hpp"
-#include "iostream"
 
-/*!
-*
-*/
-std::map<char, Tile>Chara {
-    {'.',INVISIBLE_WALL},
-    {' ', BLANK},
-    {'#', WALL},
-    {'&',SPAWN},
-};
+
 
 /*! Returns true if the Position is inside the range of the maze
 * @param p Position (lin,col) that will be checked

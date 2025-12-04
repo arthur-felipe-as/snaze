@@ -1,14 +1,11 @@
+#ifndef LEVEL_HPP
+#define LEVEL_HPP
 #include <array>
 #include <map>
 #include "tiles_and_pos.hpp"
 #include <stdexcept>
 
-std::map<char, Tile>Chara {
-    {'.',INVISIBLE_WALL},
-    {' ', BLANK},
-    {'#', WALL},
-    {'&',SPAWN},
-};
+
 
 /*! @class Level
 * Represents a level in the snake simulation
@@ -33,3 +30,4 @@ class Level{
     */
     short check_height(){ return height; }
 };
+#endif
