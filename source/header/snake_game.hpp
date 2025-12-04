@@ -5,5 +5,5 @@
 class SnakeGame{
     std::vector<Level> playable_levels;
     public:
-    bool read_file(std::string path);
+    std::vector<Level>  read_file(std::string path);
 };

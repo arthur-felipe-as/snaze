@@ -23,7 +23,7 @@ class Level{
     bool in_range(Position p);
     public:
     Tile at(Position p);
-    void set(Position p, Tile t);
+    void setTile(Position p, Tile t);
     bool set_width(short new_width);
     bool set_height(short new_height);
     /* Returns the width
