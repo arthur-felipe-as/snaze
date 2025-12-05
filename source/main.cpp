@@ -33,6 +33,7 @@ int main(int argc, char* argv[]) {
   //   SnazeSimulation::update();
   //   SnazeSimulation::render();
   // }
+    snk.render();
 
   return 0;
 

@@ -13,7 +13,11 @@ enum Tile{
     WALL,
     SPAWN,
     INVISIBLE_WALL,
-    SNAKE_HEAD,
+    FOOD,
+    SNAKE_HEAD_UP,
+    SNAKE_HEAD_LEFT,
+    SNAKE_HEAD_RIGHT,
+    SNAKE_HEAD_DOWN,
     SNAKE_BODY,
     SNAKE_TAIL,
 };

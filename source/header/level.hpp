@@ -21,13 +21,14 @@ class Level{
     public:
     Tile at(Position p);
     void setTile(Position p, Tile t);
-    bool set_width(short new_width);
-    bool set_height(short new_height);
+    void set_width(short new_width);
+    void set_height(short new_height);
     /* Returns the width
     */
     short check_width(){ return width; }
     /* Returns the height
     */
     short check_height(){ return height; }
+    std::string print_level();
 };
 #endif

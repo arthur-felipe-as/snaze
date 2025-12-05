@@ -2,7 +2,7 @@
 #include <fstream>
 #include <iostream>
 
-std::map<char, Tile>Chara {
+std::map<char, Tile> chara_tile{
     {'.',INVISIBLE_WALL},
     {' ', BLANK},
     {'#', WALL},
@@ -14,7 +14,7 @@ std::map<char, Tile>Chara {
 * @param path Path to the input file
 * @return Vector of Levels(boards) from the file
 */
-bool SnakeGame::read_file(std::string path) {
+void SnakeGame::read_file(std::string path) {
 
     std::ifstream file(path);
     std::string line;
@@ -52,7 +52,6 @@ bool SnakeGame::read_file(std::string path) {
             }
 
             i++; 
-
             
             std::string w;
             while (i < line.size() && line[i] != ' ') {
@@ -62,25 +61,20 @@ bool SnakeGame::read_file(std::string path) {
 
             int height = std::stoi(h);
             int width  = std::stoi(w);
-            if(level.set_height(height) == false or level.set_width(width) == false){
-                std::cout << "Height or width outside of valid range\n";
-                return false;
-            }
-                
+            level.set_height(height); 
+            level.set_width(width);
+
         }
 
       
         if (reading_maze) {
             for (int j = 0; j < (int)line.size(); ++j) {
 
-                Position posi = {
-                    cont_pos / level.check_height(),
-                    cont_pos % level.check_height()
-                };
-
-                level.setTile(posi, Chara.at(line[j]));
-                cont_pos++;
+                Position posi = { cont_pos , j };
+                level.setTile(posi, chara_tile.at(line[j]));
+                
             }
+            cont_pos++;
         }
     }
 
@@ -91,5 +85,8 @@ bool SnakeGame::read_file(std::string path) {
         
 
     
-    return true;
+}
+
+void SnakeGame::render(){
+    std::cout << playable_levels[0].print_level();
 }

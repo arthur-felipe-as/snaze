@@ -15,7 +15,9 @@ class snake
     * @brief Snake body positions (head = front, tail = back).
     */
     std::deque<Position> position_snake;
-
+    size_t total_lives;
+    size_t current_lives;
+    
     public:
 
     /**  
