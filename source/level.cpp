@@ -1,5 +1,5 @@
 #include "./header/level.hpp"
-
+#include <sstream>
 
 
 /*! Returns true if the Position is inside the range of the maze
@@ -42,12 +42,12 @@ void Level::setTile(Position p, Tile t){
 *   @param new_width Width to be set
 *   @return False if width is out of the range (0,100]
 */
-bool Level::set_width(short new_width){
+void Level::set_width(short new_width){
+    //Vou tirar isso daqui e checar no código de parse, mudar o doxygen dps
     if(new_width <= 0 || new_width > max_dimension){
-        return false;
+        return;
     }
     width = new_width;
-    return true;
 }
 
 
@@ -55,11 +55,25 @@ bool Level::set_width(short new_width){
 *   @param new_height height to be set
 *   @return False if height is out of the range (0,100]
 */
-bool Level::set_height(short new_height){
+void Level::set_height(short new_height){
     if(new_height <= 0 || new_height > max_dimension){
-        return false;
+        return;
     }
     height = new_height;
-    return true;
 };
 
+std::map<Tile, std::string> tile_chara{
+    {WALL,"█"}, {SNAKE_HEAD_UP, "V"}, {SNAKE_HEAD_DOWN, "Ʌ"}, {SNAKE_HEAD_LEFT, ">"}, {SNAKE_HEAD_RIGHT, "<"}, {SPAWN, " "},
+    {FOOD, "🐞"}, {SNAKE_BODY, "●"}, {SNAKE_TAIL, "●"}, {BLANK, " "},{INVISIBLE_WALL, " "},
+};
+
+std::string Level::print_level(){
+    std::ostringstream oss;
+    for(size_t i = 0; i < height; ++i){
+        for(size_t j = 0; j < width; ++j){
+            oss << tile_chara.at(maze_matrix[i][j]);
+        }
+        oss << '\n';
+    }
+    return oss.str();
+}

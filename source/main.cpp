@@ -31,7 +31,7 @@ int main(int argc, char* argv[]) {
 
     SnakeGame snk;
     snk.read_file(args.second.file_path);
-    
+    snk.render();
 
   return 0;
 
