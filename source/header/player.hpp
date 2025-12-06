@@ -16,9 +16,9 @@ public:
 
     std::deque<Position> get_moves();
 
-    bool finds_solution(std::deque<Position> snakePos, std::deque<Position> move,std::set<Position> maze_solid,Position food);
+    bool finds_solution(std::deque<Position> snakePos, std::deque<Position> move,std::set<Position> maze_solid,Position food,int height,int witdh);
 
-    std::deque<Position> backtracking_maze(std::deque<Position> snakePos, std::deque<Position> move,std::set<Position> maze_solid, std::set<Position> maze_passed,Position food);
+    std::deque<Position> backtracking_maze(std::deque<Position> snakePos, std::deque<Position> move,std::set<Position> maze_solid, std::set<Position> maze_passed,Position food,int height,int witdh);
 
     void set_next_move(Position pos);
     

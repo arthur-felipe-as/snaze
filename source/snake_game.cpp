@@ -176,12 +176,13 @@ void SnakeGame::initialize(){
     snakePos = snk.getSnake();
 
     snk.bornSnake(snakePos,snk.get_spaw_point());
-    
-    original_levels[0].create_food();
+    Position food_at;
+    food_at = original_levels[current_game].create_food();
     
    
-  // pla.finds_solution();
-
+   pla.finds_solution(snakePos,pla.get_moves(),original_levels[current_game].get_maze_solid(),food_at,
+   original_levels[current_game].check_height(),original_levels[current_game].check_width());
+    
     snk.setSnake(snakePos);
 }
 
@@ -196,7 +197,7 @@ void SnakeGame::update(){
 
     std::deque<Position> snakePos;
     snakePos = snk.getSnake();
- 
+  
    Position mo = pla.get_next_move();
 
      snk.setDirection(find_direction(mo,snakePos.at(0)));
@@ -211,11 +212,22 @@ void SnakeGame::update(){
         
         if(snakePos.size() -1 == get_total_food()){
             game_over = true;
+  
         }
+
+        Position food_at;
+    food_at = original_levels[current_game].create_food();
+    
+   
+   pla.finds_solution(snakePos,pla.get_moves(),original_levels[current_game].get_maze_solid(),food_at,
+   original_levels[current_game].check_height(),original_levels[current_game].check_width());
+    
+        
     }
 
         if(original_levels[current_game].check_colision(mo)){
         game_over = true;
+        
         return;
     }
     

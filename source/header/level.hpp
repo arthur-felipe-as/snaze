@@ -47,7 +47,7 @@ class Level{
     */
     short check_height(){ return height; }
 
-    void create_food();
+    Position create_food();
 
     bool check_colision(Position pos);
 

@@ -33,7 +33,7 @@ int main(int argc, char* argv[]) {
     snkg.set_total_food(args.second.food);
     snkg.read_file(args.second.file_path);
     snkg.pla.set_next_move({3,9});
-    snkg.pla.finds_solution();
+   
   
     
     user::welcome(snkg.get_number_levels(),args.second.lives,args.second.food);
@@ -56,7 +56,7 @@ int main(int argc, char* argv[]) {
 
     std::this_thread::sleep_for(std::chrono::milliseconds(10000/args.second.fps));
   }
- 
+ std::cout << "a";
 
 
   return 0;

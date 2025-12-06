@@ -100,7 +100,7 @@ bool Level::check_colision(Position pos){
     return false;
 }
 
-void Level::create_food(){
+Position Level::create_food(){
      
     srand(time(0));
     int num_rand = rand() % maze_empty.size();
@@ -109,7 +109,7 @@ void Level::create_food(){
     for(Position pos : maze_empty){
         if(cont == num_rand){
             maze_matrix[pos.lin][pos.col] = FOOD;
-            return;
+            return pos;
        }
         cont++;
     }
