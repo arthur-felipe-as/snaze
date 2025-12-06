@@ -1,5 +1,9 @@
 #include "./header/level.hpp"
 #include <sstream>
+#include <deque>
+#include <cstdlib> 
+#include <ctime>  
+#include <iostream>
 
 
 /*! Returns true if the Position is inside the range of the maze
@@ -62,16 +66,73 @@ void Level::set_height(short new_height){
     height = new_height;
 };
 
+void Level::insert_solid(Position p){
+    maze_solid.insert(p);
+}
+
+void Level::erase_solid(Position p){
+    maze_solid.erase(p);
+}
+
+std::set<Position> Level::get_maze_solid(){
+    return maze_solid;
+}
+
+void Level::insert_empty(Position p){
+   maze_empty.insert(p);
+}
+
+void Level::erase_empty(Position p){
+    maze_empty.erase(p);
+}
+
+std::set<Position> Level::get_maze_empty(){
+    return maze_empty;
+}
+
+void Level::create_food(){
+     
+    srand(time(0));
+    int num_rand = rand() % maze_empty.size();
+    
+    int cont = 0;
+    for(Position pos : maze_empty){
+        if(cont == num_rand){
+            maze_matrix[pos.lin][pos.col] = FOOD;
+            return;
+        }
+        cont++;
+    }
+}
+
+
+void Level::merge_snake( std::deque<Position> position_snake,Tile direction){
+    
+    for(int i = 0; i < position_snake.size(); ++i){
+        short x = position_snake.at(i).col;
+        short y = position_snake.at(i).lin;
+
+        if(i == 0){
+            maze_matrix[x][y] = direction;    
+        }else{
+            maze_matrix[x][y] = SNAKE_BODY;
+        }
+    }
+
+}
+
 std::map<Tile, std::string> tile_chara{
-    {WALL,"█"}, {SNAKE_HEAD_UP, "V"}, {SNAKE_HEAD_DOWN, "Ʌ"}, {SNAKE_HEAD_LEFT, ">"}, {SNAKE_HEAD_RIGHT, "<"}, {SPAWN, " "},
-    {FOOD, "🐞"}, {SNAKE_BODY, "●"}, {SNAKE_TAIL, "●"}, {BLANK, " "},{INVISIBLE_WALL, " "},
+    {WALL,"█"}, {SNAKE_HEAD_UP, "V"}, {SNAKE_HEAD_DOWN, "Ʌ"}, {SNAKE_HEAD_LEFT, ">"}, {SNAKE_HEAD_RIGHT, "<"}, {SPAWN, "&"},
+    {FOOD, "@"}, {SNAKE_BODY, "●"}, {SNAKE_TAIL, "●"}, {BLANK, " "},{INVISIBLE_WALL, " "},
 };
 
 std::string Level::print_level(){
     std::ostringstream oss;
+
+    
     for(size_t i = 0; i < height; ++i){
         for(size_t j = 0; j < width; ++j){
-            oss << tile_chara.at(maze_matrix[i][j]);
+           oss << tile_chara.at(maze_matrix[i][j]);
         }
         oss << '\n';
     }

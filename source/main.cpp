@@ -1,6 +1,7 @@
 #include "header/running_options.hpp"
 #include "header/output.hpp"
 #include "header/snake_game.hpp"
+#include "header/player.hpp"
 
 #include <iostream>
 
@@ -25,15 +26,25 @@ int main(int argc, char* argv[]) {
         return EXIT_FAILURE;
     }
 
-    SnakeGame snk;
-    snk.read_file(args.second.file_path);
+    SnakeGame snkg;
+    snkg.set_current_lives(args.second.lives);
+    snkg.set_total_food(args.second.food);
+    snkg.read_file(args.second.file_path);
     
-  //    while (!false) {
-  //   SnazeSimulation::process_events();
-  //   SnazeSimulation::update();
-  //   SnazeSimulation::render();
-  // }
-    snk.render();
+    user::welcome(snkg.get_number_levels(),args.second.lives,args.second.food);
+    snkg.render();
+    
+    std::cin.get();
+
+  snkg.initialize();
+  
+  
+  snkg.update();
+  snkg.render();
+  snkg.update();
+  snkg.render();
+  snkg.update();
+  snkg.render();
 
   return 0;
 

@@ -1,7 +1,10 @@
 #ifndef LEVEL_HPP
 #define LEVEL_HPP
 #include <array>
+#include <set>
+#include <vector>
 #include <map>
+#include <deque>
 #include "tiles_and_pos.hpp"
 #include <stdexcept>
 
@@ -13,22 +16,41 @@
 class Level{
     public:
     static const short max_dimension = 100;
-    private:
-    Position spawn_point;
+    private: 
     short height, width; //Height and Width of the maze
     std::array<std::array<Tile,max_dimension>,max_dimension> maze_matrix; //Matrix representing the maze
+    std::set<Position> maze_solid; //Set that has the position of everything solid except the tail of the snake
+    std::set<Position> maze_empty; //Set that has the position of everything empty
     bool in_range(Position p);
     public:
     Tile at(Position p);
     void setTile(Position p, Tile t);
     void set_width(short new_width);
     void set_height(short new_height);
+    
+    std::set<Position> get_maze_solid();
+
+    std::set<Position> get_maze_empty();
+
+    void insert_solid(Position p);
+
+    void erase_solid(Position p);
+
+    void insert_empty(Position p);
+
+    void erase_empty(Position p);
+
     /* Returns the width
     */
     short check_width(){ return width; }
     /* Returns the height
     */
     short check_height(){ return height; }
+
+    void create_food();
+
+    void merge_snake(std::deque<Position> position_snake, Tile direction);
+
     std::string print_level();
 };
 #endif

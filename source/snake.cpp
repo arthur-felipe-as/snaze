@@ -18,6 +18,39 @@ std::deque<Position> snake::getSnake()
 }
 
 /**
+* @brief Set the direction of the snake. 
+*/
+void snake::setDirection(Tile dir)
+{
+    direction = dir;
+}
+
+/**
+* @brief Get the direction of the snake. 
+*/
+Tile snake::getDirection()
+{
+    return direction;
+}
+
+void snake::set_spaw_point(Position pos){
+    spawn_point = pos;
+}
+
+Position snake::get_spaw_point(){
+    return spawn_point;
+}
+
+void snake::bornSnake(std::deque<Position>& posnake, Position dir)
+{
+    short aux = dir.col;
+    dir.col  = dir.lin;
+    dir.lin = aux; 
+    posnake.push_back(dir);
+    
+}
+
+/**
  * @brief Move the snake by removing the tail and adding a new head.
  *
  * @param posnake Snake body deque.

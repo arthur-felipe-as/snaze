@@ -1,4 +1,5 @@
 #include "header/output.hpp"
+#include "header/snake_game.hpp"
 #include <iostream>
 #include <algorithm>
 
@@ -29,3 +30,26 @@ void user::print(const std::string& message)  { std::cout << message; }
 * @param message The message to print.
 */
 void user::printl(const std::string& message) { std::cout << message << '\n'; }
+
+void user::welcome(int numLevels,int numLives, int numFood){
+    std::cout << "\n";
+    std::cout << "  ---> Welcome to the classic Snake Game <---\n";
+    std::cout << "        copyright DIMAp/UFRN 2017-2025\n";
+    for(int i = 0; i < 60; ++i){
+        std::cout << "-";
+    }
+    std::cout << "\n";
+
+    std::cout << " Levels loaded: " << numLevels << " | Snake lives: " << numLives << " | Apples to eat: " << numFood << "\n";
+    std::cout << " Clear all levels to win the game. Good luck!!!\n";
+
+    for(int i = 0; i < 60; ++i){
+        std::cout << "-";
+    }
+
+    std::cout << "\n";
+
+    std::cout << ">>> Press <ENTER> to start the game!\n\n";
+
+   
+}

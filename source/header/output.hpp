@@ -6,8 +6,10 @@
 #include <vector>
 
 
+
 namespace user
 {
+
 
     /**
     * @brief Displays the help screen.
@@ -25,7 +27,8 @@ namespace user
     * @param message The message to print default empty string
     */
     void printl(const std::string& message = "");
-
+    
+    void welcome(int numLevels,int numLives, int numFood);
 
 } // user namespace
 

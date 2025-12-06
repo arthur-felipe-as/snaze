@@ -1,4 +1,4 @@
-#pragma once
+
 #ifndef RUNNING_OPTIONS_HPP
 #define RUNNING_OPTIONS_HPP
 

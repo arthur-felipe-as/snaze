@@ -4,6 +4,14 @@
 /// Represents basic line, columm position
 struct Position{
     short lin, col;
+
+    bool operator<(const Position& other) const{
+        if(lin != other.lin){
+            return lin < other.lin;
+        }else{
+            return col < other.col;
+        }
+    }
 };
 
 

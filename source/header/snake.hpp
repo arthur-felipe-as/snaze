@@ -1,5 +1,9 @@
+#ifndef SNAKE_HPP
+#define SNAKE_HPP
+
 #include "tiles_and_pos.hpp"
 #include <deque>
+#include <cstddef>
 
 /**
  * @class snake
@@ -15,8 +19,9 @@ class snake
     * @brief Snake body positions (head = front, tail = back).
     */
     std::deque<Position> position_snake;
-    size_t total_lives;
-    size_t current_lives;
+    Position spawn_point;
+    Tile direction;
+ 
     
     public:
 
@@ -30,6 +35,21 @@ class snake
     */
     std::deque<Position> getSnake();
 
+    /**
+    * @brief Set the direction of the snake. 
+    */
+    void setDirection(Tile dir);
+
+    /**
+    * @brief Get the direction of the snake. 
+    */
+    Tile getDirection();
+
+    void set_spaw_point(Position pos);
+
+    Position get_spaw_point();
+
+    void bornSnake(std::deque<Position>& posnake,Position pos);
     /** 
     * @brief Move the snake in a direction. 
     */
@@ -41,3 +61,5 @@ class snake
     void eatSnake(std::deque<Position>& posnake);
 
 };
+
+#endif
