@@ -11,6 +11,14 @@ std::map<char, Tile> chara_tile{
     {'&',SPAWN},
 };
 
+void SnakeGame::set_game_over(bool over){
+    game_over = over;
+}
+
+bool SnakeGame::get_game_over(){
+    return game_over;
+}
+
 void SnakeGame::set_total_food(int number){
     total_food = number;
 }
@@ -41,6 +49,30 @@ void SnakeGame::set_current_game(int current){
 
 int SnakeGame::get_current_game(){
     return current_game;
+}
+
+Tile SnakeGame::find_direction(Position next_move, Position head){
+    int x = head.col;
+    int y = head.lin;
+
+    int x1 = next_move.col;
+    int y1 = next_move.lin;
+
+    if(x == x1 && y < y1){
+        return SNAKE_HEAD_RIGHT;
+    }
+
+    if(x == x1 && y > y1){
+        return SNAKE_HEAD_LEFT;
+    }
+
+    if(x < x1 && y == y1){
+        return SNAKE_HEAD_DOWN;
+    }
+
+    if(x > x1 && y == y1){
+        return SNAKE_HEAD_UP;
+    }
 }
 
 /**
@@ -147,49 +179,93 @@ void SnakeGame::initialize(){
     
     original_levels[0].create_food();
     
+   
+  // pla.finds_solution();
 
     snk.setSnake(snakePos);
 }
 
 void SnakeGame::update(){
+    //pode tirar depois
+ 
+
+    if(pla.get_moves().size() == 0){
+        game_over = true;
+        return;
+    }
+
     std::deque<Position> snakePos;
     snakePos = snk.getSnake();
-   Position mo = pla.get_next_moves();
+ 
+   Position mo = pla.get_next_move();
+
+     snk.setDirection(find_direction(mo,snakePos.at(0)));
+
+    Position ax;
+    ax.lin = mo.col;
+    ax.col = mo.lin;
+    std::cout <<original_levels[current_game].at(ax) << " " << mo.lin << " " << mo.col;
+    if(original_levels[current_game].at(ax) == FOOD){
+        
+        snk.eatSnake(snakePos);
+        
+        if(snakePos.size() -1 == get_total_food()){
+            game_over = true;
+        }
+    }
+
+        if(original_levels[current_game].check_colision(mo)){
+        game_over = true;
+        return;
+    }
+    
+    snk.moveSnake(snakePos,mo);
 
     Position tail = *(snakePos.end()-1);
     short aux = tail.col;
-    std::cout << aux;
-    std::cout << tail.lin;
     tail.col = tail.lin;
     tail.lin = aux;
+
+
+    
+    //getAction
+
    
-    snk.moveSnake(snakePos,mo);
+    
     original_levels[current_game].setTile(lastTail,BLANK);
     
-    snk.setDirection(SNAKE_HEAD_UP);
-    original_levels[0].merge_snake(snk.getSnake(),snk.getDirection());
-    //getAction
-    //see if colision then level is over
+   
     //see if eat food if yes see if level is over
 
      lastTail = tail;
+    
     snk.setSnake(snakePos);
+    original_levels[current_game].merge_snake(snk.getSnake(),snk.getDirection());
+   
 }
 
 void SnakeGame::render(){
-
     
    std::cout << "Lives: ";
    for(int i = 0; i < current_lives; ++i){
         std::cout << "❤";
    }
 
-   std::cout << " | Score: 200" << " | Food eaten: " << snk.getSnake().size()-1 << " of " << get_total_food() << "\n\n";
+    int eaten = snk.getSnake().size();
+    if (eaten > 0) {
+        eaten -= 1;
+    }
+    std::cout << " | Score: " << eaten*80 << " | Food eaten: " << eaten << " of " << get_total_food() << "\n\n";
+
+   for(int i = 0; i < 60; ++i){
+    std::cout << "-";
+   }
+   std::cout << "\n";
 
    std::cout << original_levels[0].print_level() << "\n";
    
    for(int i = 0; i < 60; ++i){
     std::cout << "-";
    }
-   std::cout << "\n\n";
+   std::cout << "\n";
 }

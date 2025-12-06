@@ -49,6 +49,8 @@ class Level{
 
     void create_food();
 
+    bool check_colision(Position pos);
+
     void merge_snake(std::deque<Position> position_snake, Tile direction);
 
     std::string print_level();

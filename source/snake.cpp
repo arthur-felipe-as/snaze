@@ -4,7 +4,7 @@
 /**
  * @brief Set the snake`s body.
  */
-void snake::setSnake(std::deque<Position> posnake)
+void snake::setSnake(const std::deque<Position>& posnake)
 {
     position_snake = posnake;
 }
@@ -12,7 +12,7 @@ void snake::setSnake(std::deque<Position> posnake)
 /**
  * @brief Get the snake body.
  */
-std::deque<Position> snake::getSnake()
+const std::deque<Position>& snake::getSnake()
 {
     return position_snake;
 }
@@ -57,7 +57,7 @@ void snake::bornSnake(std::deque<Position>& posnake, Position dir)
  * @param dir New head position.
  */
 void snake::moveSnake(std::deque<Position>& posnake, Position dir)
-{
+{   
     posnake.pop_back();
     posnake.push_front(dir);
 }
@@ -70,7 +70,7 @@ void snake::moveSnake(std::deque<Position>& posnake, Position dir)
  */
 void snake::eatSnake(std::deque<Position>& posnake)
 {   
-    int dis = posnake.end() - posnake.begin();
-    Position last = posnake.at(dis);
+    if (posnake.empty()) return;
+    Position last = posnake.back();
     posnake.push_back(last);
 }

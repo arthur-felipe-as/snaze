@@ -90,6 +90,16 @@ std::set<Position> Level::get_maze_empty(){
     return maze_empty;
 }
 
+bool Level::check_colision(Position pos){
+    short aux = pos.col;
+    pos.col = pos.lin;
+    pos.lin = aux;
+    if(maze_solid.find(pos) != maze_solid.end()){
+        return true;
+    }
+    return false;
+}
+
 void Level::create_food(){
      
     srand(time(0));
@@ -100,7 +110,7 @@ void Level::create_food(){
         if(cont == num_rand){
             maze_matrix[pos.lin][pos.col] = FOOD;
             return;
-        }
+       }
         cont++;
     }
 }

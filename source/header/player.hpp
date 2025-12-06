@@ -2,6 +2,7 @@
 #define PLAYER_HPP
 
 #include <deque>
+#include <set>
 #include "tiles_and_pos.hpp"
 class player
 {
@@ -13,9 +14,15 @@ public:
 
     void set_moves(std::deque<Position> m);
 
-    bool finds_solution();
+    std::deque<Position> get_moves();
+
+    bool finds_solution(std::deque<Position> snakePos, std::deque<Position> move,std::set<Position> maze_solid,Position food);
+
+    std::deque<Position> backtracking_maze(std::deque<Position> snakePos, std::deque<Position> move,std::set<Position> maze_solid, std::set<Position> maze_passed,Position food);
+
+    void set_next_move(Position pos);
     
-    Position get_next_moves(); 
+    Position get_next_move(); 
 };
 
 #endif

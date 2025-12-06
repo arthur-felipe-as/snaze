@@ -28,12 +28,12 @@ class snake
     /**  
     * @brief Set`s snake body.
     */
-    void setSnake(std::deque<Position> posnake);
+    void setSnake(const std::deque<Position>& posnake);
 
     /** 
     * @brief Get the snake body. 
     */
-    std::deque<Position> getSnake();
+    const std::deque<Position>& getSnake();
 
     /**
     * @brief Set the direction of the snake. 

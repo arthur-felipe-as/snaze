@@ -15,12 +15,18 @@ class SnakeGame{
     int current_game;
     int total_food;
     int current_lives;
+
+    bool game_over;
     
     public:
     Position lastTail;
     snake snk;
     Level level;
     player pla;
+
+    void set_game_over(bool over);
+
+    bool get_game_over();
 
     void set_number_levels(int number);
     int get_number_levels();
@@ -34,6 +40,8 @@ class SnakeGame{
     void set_current_lives(int number);
     int get_current_lives();
     
+    Tile find_direction(Position next_move, Position head);
+
     void read_file(std::string path);
     void initialize();
     void update();
