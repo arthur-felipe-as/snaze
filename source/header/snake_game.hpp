@@ -8,24 +8,27 @@
 #include <cstddef>
 
 class SnakeGame{
+    private:
+    int food_count = 0;  
     std::vector<Level> original_levels;
     std::vector<Level> playable_levels;
     
-    int number_levels;
-    int current_game;
-    int total_food;
-    int current_lives;
+    int number_levels = 0;
+    int current_game = 0;
+    int total_food = 10;      
+    int current_lives = 5;    
 
-    bool game_over;
+    bool game_over = false;
+    
+    Position lastTail;        
     
     public:
-    Position lastTail;
     snake snk;
     Level level;
     player pla;
 
-    void set_game_over(bool over);
 
+    void set_game_over(bool over);
     bool get_game_over();
 
     void set_number_levels(int number);
@@ -40,7 +43,9 @@ class SnakeGame{
     void set_current_lives(int number);
     int get_current_lives();
     
+   
     Tile find_direction(Position next_move, Position head);
+
 
     void read_file(std::string path);
     void initialize();
