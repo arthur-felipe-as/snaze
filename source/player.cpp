@@ -1,4 +1,5 @@
 #include "header/player.hpp"
+#include "header/level.hpp"
 #include <deque>
 #include <iostream>
 #include <set>
@@ -25,7 +26,7 @@ Position player::get_next_move(){
     return result;
 }
 
-bool player::finds_solution(std::deque<Position> snakePos, std::deque<Position> move,std::set<Position> maze_solid, Position food,int height,int witdh){
+bool player::finds_solution(std::deque<Position> snakePos,std::set<Position> maze_solid, Position food,int height,int witdh,Level lv){
 
     std::set<Position> maze_passed;
 
@@ -34,7 +35,9 @@ bool player::finds_solution(std::deque<Position> snakePos, std::deque<Position> 
     snakePos.front().lin = snakePos.front().col;
     snakePos.front().col = au;
 
-    auto result = backtracking_maze(snakePos,move,maze_solid,maze_passed,food,height,witdh);
+    std::deque<Position> move;
+    
+    auto result = backtracking_maze(snakePos,move,maze_solid,maze_passed,food,height,witdh,lv);
 
     if (!result.empty()) {
         set_moves(result);
@@ -48,10 +51,10 @@ bool player::finds_solution(std::deque<Position> snakePos, std::deque<Position> 
 }
 std::deque<Position> player::backtracking_maze(std::deque<Position> snakePos,
     std::deque<Position> move, std::set<Position> maze_solid, std::set<Position> maze_passed,
-    Position food, int height, int width) {
+    Position food, int height, int width, Level ll) {
     
     Position head = snakePos.front();
-    
+    Level llv = ll;
     // Caso base: encontrou a comida
     if(head.lin == food.lin && head.col == food.col) {
         return move;
@@ -65,27 +68,21 @@ std::deque<Position> player::backtracking_maze(std::deque<Position> snakePos,
         next.lin = head.lin + dirLin[i];
         next.col = head.col + dirCol[i];
         
-        // Verificação de limites
+        
         if(next.lin < 0 || next.lin >= height) continue;
+
         if(next.col < 0 || next.col >= width) continue;
-        
-        // Verifica se é uma parede
-        if(maze_solid.count(next)) continue;
-        
-        // Verifica se já passou por essa posição
+        Position p;
+   p = next;
+        if(!(llv.at(p) == BLANK || llv.at(p) == FOOD || ll.at(p) == SPAWN))continue;
+
+   
         if(maze_passed.count(next)) continue;
         
-        // Verifica colisão com o corpo da cobra
-        bool collision = false;
-        for(size_t j = 0; j < snakePos.size() - 1; ++j) {
-            if(snakePos[j].lin == next.lin && snakePos[j].col == next.col) {
-                collision = true;
-                break;
-            }
-        }
-        if(collision) continue;
+   
 
-        // Prepara novo estado
+
+ 
         auto new_snake = snakePos;
         new_snake.pop_back();
         new_snake.push_front(next);
@@ -95,19 +92,17 @@ std::deque<Position> player::backtracking_maze(std::deque<Position> snakePos,
 
         auto new_move = move;
         
-        // TROCA AQUI: Adiciona no caminho com valores invertidos
+     
         Position next_swapped;
-        next_swapped.lin = next.col;  // TROCA
-        next_swapped.col = next.lin;  // TROCA
+        next_swapped.lin = next.col;  
+        next_swapped.col = next.lin;  
         new_move.push_back(next_swapped);
 
-        // Chamada recursiva
         auto result = backtracking_maze(new_snake, new_move, maze_solid, 
-                                       new_maze_passed, food, height, width);
+                                       new_maze_passed, food, height, width,ll);
         
         if(!result.empty()) {
             Position last = result.back();
-            // VERIFICA COM VALORES TROCADOS TAMBÉM
             if(last.col == food.lin && last.lin == food.col) {
                 return result;
             }
