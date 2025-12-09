@@ -177,11 +177,12 @@ void SnakeGame::initialize(){
 
     snk.bornSnake(snakePos,snk.get_spaw_point());
     Position food_at;
+ 
     food_at = original_levels[current_game].create_food();
     
    
-   pla.finds_solution(snakePos,pla.get_moves(),original_levels[current_game].get_maze_solid(),food_at,
-   original_levels[current_game].check_height(),original_levels[current_game].check_width());
+   pla.finds_solution(snakePos,original_levels[current_game].get_maze_solid(),food_at,
+   original_levels[current_game].check_height(),original_levels[current_game].check_width(),original_levels[current_game]);
     
     snk.setSnake(snakePos);
 }
@@ -206,33 +207,41 @@ void SnakeGame::update(){
     ax.lin = mo.col;
     ax.col = mo.lin;
     std::cout <<original_levels[current_game].at(ax) << " " << mo.lin << " " << mo.col;
+    original_levels[current_game].get_maze_solid();
+    
     if(original_levels[current_game].at(ax) == FOOD){
         
         snk.eatSnake(snakePos);
         
         if(snakePos.size() -1 == get_total_food()){
             game_over = true;
-  
+    std::cout << "acabou por comida";
         }
 
         Position food_at;
-    food_at = original_levels[current_game].create_food();
+   food_at = original_levels[current_game].create_food();
     
-   
-   pla.finds_solution(snakePos,pla.get_moves(),original_levels[current_game].get_maze_solid(),food_at,
-   original_levels[current_game].check_height(),original_levels[current_game].check_width());
+
+   pla.finds_solution(snakePos,original_levels[current_game].get_maze_solid(),food_at,
+   original_levels[current_game].check_height(),original_levels[current_game].check_width(),original_levels[current_game]);
     
         
     }
 
         if(original_levels[current_game].check_colision(mo)){
         game_over = true;
-        
+        std::cout << " acabou por colisao";
         return;
     }
     
     snk.moveSnake(snakePos,mo);
-
+    //  original_levels[current_game].erase_solid(lastTail);
+    //     original_levels[current_game].insert_solid(mo);
+    for(short i = 0; i < original_levels[current_game].check_height();++i){
+        for(short j =0; j < original_levels[current_game].check_width();++j){
+            std::cout << original_levels[current_game].at({i,j});
+        }
+    }
     Position tail = *(snakePos.end()-1);
     short aux = tail.col;
     tail.col = tail.lin;
@@ -242,8 +251,7 @@ void SnakeGame::update(){
     
     //getAction
 
-   
-    
+ 
     original_levels[current_game].setTile(lastTail,BLANK);
     
    
