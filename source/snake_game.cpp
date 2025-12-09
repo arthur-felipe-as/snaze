@@ -154,16 +154,12 @@ void SnakeGame::initialize(){
         temp_solid.insert(seg);
     }
  
-    bool found = pla.finds_solution(snakePos, 
-                                   temp_solid,
-                                   food_at,
-                                   original_levels[current_game].check_height(),
-                                   original_levels[current_game].check_width(),
-                                   original_levels[current_game]);
+    bool found = pla.finds_solution(snakePos,original_levels[current_game].get_maze_solid(),food_at,original_levels[current_game]);
     
     if(!found){
         std::cout << "\nWarning: No path to food from spawn!\n";
     }
+   
     
     snk.setSnake(snakePos);
     
@@ -271,8 +267,6 @@ void SnakeGame::update(){
             found_reachable = pla.finds_solution(snakePos,
                                                temp_solid,
                                                food_at,
-                                               original_levels[current_game].check_height(),
-                                               original_levels[current_game].check_width(),
                                                original_levels[current_game]);
             
             if(!found_reachable){
