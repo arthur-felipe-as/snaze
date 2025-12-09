@@ -99,7 +99,7 @@ void SnakeGame::read_file(std::string path) {
 
         
         if (algarism.find(line[0]) != std::string::npos) {
-
+            
             reading_maze = false;
 
             if (cont_pos != 0) {
@@ -181,8 +181,7 @@ void SnakeGame::initialize(){
     food_at = original_levels[current_game].create_food();
     
    
-   pla.finds_solution(snakePos,original_levels[current_game].get_maze_solid(),food_at,
-   original_levels[current_game].check_height(),original_levels[current_game].check_width(),original_levels[current_game]);
+   pla.finds_solution(snakePos,original_levels[current_game].get_maze_solid(),food_at,original_levels[current_game]);
     
     snk.setSnake(snakePos);
 }
@@ -222,8 +221,7 @@ void SnakeGame::update(){
    food_at = original_levels[current_game].create_food();
     
 
-   pla.finds_solution(snakePos,original_levels[current_game].get_maze_solid(),food_at,
-   original_levels[current_game].check_height(),original_levels[current_game].check_width(),original_levels[current_game]);
+   pla.finds_solution(snakePos,original_levels[current_game].get_maze_solid(),food_at,original_levels[current_game]);
     
         
     }

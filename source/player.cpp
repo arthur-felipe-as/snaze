@@ -4,29 +4,55 @@
 #include <iostream>
 #include <set>
 
+
 void player::set_moves(std::deque<Position> m){
     //deletar depois so um teste
     moves = m;
     
 }
 
+/**
+ * @brief Returns the deque with the moves
+ */
+
 std::deque<Position> player::get_moves(){
     return moves;
 }
 
+/**
+ * @brief Pushes back a position
+ * 
+ * @param pos Position (lin,col) to be placed in deque
+ */
 void player::set_next_move(Position pos){
     moves.push_back(pos);
 }
 
+
+/**
+ * @brief Returns the position o front and removes it
+ * 
+ * @return Position 
+ */
 Position player::get_next_move(){
 
     Position result;
-    result = moves.at(0);
+    result = moves.front();
     moves.pop_front();
     return result;
 }
 
-bool player::finds_solution(std::deque<Position> snakePos,std::set<Position> maze_solid, Position food,int height,int witdh,Level lv){
+/**
+ * @brief Finds a solution
+ * 
+ * @param snakePos Positions of the snakes 
+ * @param maze_solid Positions of the solid elements of the maze
+ * @param food Food current position
+ * @param lv Level to be played
+ * @return true if there is a solution
+ * @return false if there isn't
+ */
+bool player::finds_solution(std::deque<Position> snakePos,std::set<Position> maze_solid, Position food, Level lv){
 
     std::set<Position> maze_passed;
 
@@ -37,7 +63,7 @@ bool player::finds_solution(std::deque<Position> snakePos,std::set<Position> maz
 
     std::deque<Position> move;
     
-    auto result = backtracking_maze(snakePos,move,maze_solid,maze_passed,food,height,witdh,lv);
+    auto result = backtracking_maze(snakePos,move,maze_solid,maze_passed,food, lv);
 
     if (!result.empty()) {
         set_moves(result);
@@ -49,9 +75,21 @@ bool player::finds_solution(std::deque<Position> snakePos,std::set<Position> maz
 
     return false;
 }
+
+/**
+ * @brief 
+ * 
+ * @param snakePos Positions of the snake
+ * @param move 
+ * @param maze_solid Positions of the solid elements
+ * @param maze_passed Sei la lol
+ * @param food Food position
+ * @param ll Level to be played
+ * @return std::deque<Position> 
+ */
 std::deque<Position> player::backtracking_maze(std::deque<Position> snakePos,
     std::deque<Position> move, std::set<Position> maze_solid, std::set<Position> maze_passed,
-    Position food, int height, int width, Level ll) {
+    Position food, Level ll) {
     
     Position head = snakePos.front();
     Level llv = ll;
@@ -69,11 +107,11 @@ std::deque<Position> player::backtracking_maze(std::deque<Position> snakePos,
         next.col = head.col + dirCol[i];
         
         
-        if(next.lin < 0 || next.lin >= height) continue;
+        if(next.lin < 0 || next.lin >= ll.check_height()) continue;
 
-        if(next.col < 0 || next.col >= width) continue;
+        if(next.col < 0 || next.col >= ll.check_width()) continue;
         Position p;
-   p = next;
+        p = next;
         if(!(llv.at(p) == BLANK || llv.at(p) == FOOD || ll.at(p) == SPAWN))continue;
 
    
@@ -99,7 +137,7 @@ std::deque<Position> player::backtracking_maze(std::deque<Position> snakePos,
         new_move.push_back(next_swapped);
 
         auto result = backtracking_maze(new_snake, new_move, maze_solid, 
-                                       new_maze_passed, food, height, width,ll);
+                                       new_maze_passed, food, ll);
         
         if(!result.empty()) {
             Position last = result.back();
