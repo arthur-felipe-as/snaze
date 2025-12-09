@@ -5,61 +5,66 @@
 
 #include <iostream>
 #include <cstdlib> 
+#include <ctime>
 #include <chrono>
 #include <thread>
 
 int main(int argc, char* argv[]) {
 
-  // SnazeSimulation is a singleton.
- // SnazeSimulation::initialize(argc, argv);
-  // The Game Loop.
- 
+    srand(time(0));
 
-  std::pair<user::CLIParseExitCode, user::RunningOptions> args = user::parse_cli(argc, argv);
+    std::pair<user::CLIParseExitCode, user::RunningOptions> args = user::parse_cli(argc, argv);
 
-  if (args.first == user::CLIParseExitCode::HELP)
+    if (args.first == user::CLIParseExitCode::HELP)
     {
         user::help_screen();
         return EXIT_SUCCESS;
     }
     else if (args.first == user::CLIParseExitCode::INVALID_ARGUMENT)
     {
-        user::print("Invalid argument!");
+        user::print("Invalid argument!\n");
         return EXIT_FAILURE;
     }
 
-    SnakeGame snkg;
-    snkg.set_current_lives(args.second.lives);
-    snkg.set_total_food(args.second.food);
-    snkg.read_file(args.second.file_path);
-    snkg.pla.set_next_move({3,9});
-   
-  
-    
-    user::welcome(snkg.get_number_levels(),args.second.lives,args.second.food);
-    snkg.render();
-    
-    std::cin.get();
+    try {
+        SnakeGame snkg;
+        snkg.set_current_lives(args.second.lives);
+        snkg.set_total_food(args.second.food);
+        snkg.read_file(args.second.file_path);
+        
+        user::welcome(snkg.get_number_levels(), args.second.lives, args.second.food);
+        snkg.render();
+        
+        std::cout << ">>> Press <ENTER> to start the game!\n";
+        std::cin.get();
 
+        snkg.initialize();
+        snkg.render();
+        
+     
+        int frame_delay = 1000 / args.second.fps;
 
+        // Game loop
+        snkg.set_game_over(false);
+        while(!snkg.get_game_over()){
+            snkg.update();
+            snkg.render();
+            
+            std::this_thread::sleep_for(std::chrono::milliseconds(frame_delay));
+        }
+        
+        std::cout << "\n=== Game Ended ===\n";
+        
+        if(snkg.get_current_lives() <= 0){
+            std::cout << "You lost all your lives!\n";
+        } else {
+            std::cout << "Congratulations!\n";
+        }
+        
+    } catch (const std::exception& e) {
+        std::cerr << "Error: " << e.what() << std::endl;
+        return EXIT_FAILURE;
+    }
 
-
-  snkg.initialize();
-  snkg.update();
-  snkg.render();
-
-  //loop
-  snkg.set_game_over(false);
-  while(!snkg.get_game_over()){
-    snkg.update();
-    snkg.render();
-
-    std::this_thread::sleep_for(std::chrono::milliseconds(10000/args.second.fps));
-  }
- std::cout << "a";
-
-
-  return 0;
-
+    return EXIT_SUCCESS;
 }
-

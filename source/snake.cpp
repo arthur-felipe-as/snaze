@@ -2,7 +2,7 @@
 #include <vector>
 
 /**
- * @brief Set the snake`s body.
+ * @brief Set the snake's body.
  */
 void snake::setSnake(const std::deque<Position>& posnake)
 {
@@ -41,13 +41,10 @@ Position snake::get_spaw_point(){
     return spawn_point;
 }
 
+// FIXED: No coordinate swapping - keep consistent
 void snake::bornSnake(std::deque<Position>& posnake, Position dir)
 {
-    short aux = dir.col;
-    dir.col  = dir.lin;
-    dir.lin = aux; 
     posnake.push_back(dir);
-    
 }
 
 /**
@@ -61,7 +58,6 @@ void snake::moveSnake(std::deque<Position>& posnake, Position dir)
     posnake.pop_back();
     posnake.push_front(dir);
 }
-
 
 /**
  * @brief Grow the snake by duplicating the last segment.
