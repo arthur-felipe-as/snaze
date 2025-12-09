@@ -80,12 +80,12 @@ bool player::finds_solution(std::deque<Position> snakePos,std::set<Position> maz
  * @brief 
  * 
  * @param snakePos Positions of the snake
- * @param move 
+ * @param move Nem ideia tbm loool
  * @param maze_solid Positions of the solid elements
  * @param maze_passed Sei la lol
  * @param food Food position
  * @param ll Level to be played
- * @return std::deque<Position> 
+ * @return std::deque<Position> Deque com os movimentos 
  */
 std::deque<Position> player::backtracking_maze(std::deque<Position> snakePos,
     std::deque<Position> move, std::set<Position> maze_solid, std::set<Position> maze_passed,
