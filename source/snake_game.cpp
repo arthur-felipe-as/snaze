@@ -11,6 +11,14 @@ std::map<char, Tile> chara_tile{
     {'&',SPAWN},
 };
 
+void SnakeGame::set_player_type(std::string type){
+    player_type = type;
+}
+
+std::string SnakeGame::get_player_type(){
+    return player_type;
+}
+
 void SnakeGame::set_game_over(bool over){
     game_over = over;
 }
@@ -153,9 +161,15 @@ void SnakeGame::initialize(){
     for(const auto& seg : snakePos){
         temp_solid.insert(seg);
     }
- 
-    bool found = pla.finds_solution(snakePos,original_levels[current_game].get_maze_solid(),food_at,original_levels[current_game]);
-    
+    bool found;
+    if(player_type == "backtracking"){
+         found = pla.finds_solution(snakePos,original_levels[current_game].get_maze_solid(),food_at,original_levels[current_game]);
+    }else if(player_type == "bfs"){
+         found = pla.finds_solution_bfs(snakePos,original_levels[current_game].get_maze_solid(),food_at,original_levels[current_game]);
+    }else{
+        std::__throw_out_of_range("Player Type Invalid!!!");
+        return;
+    }
     if(!found){
         std::cout << "\nWarning: No path to food from spawn!\n";
     }
@@ -241,8 +255,17 @@ void SnakeGame::update(){
     
 
     if(food_count >= get_total_food()){
-        game_over = true;
+        
         std::cout << "\nLevel Complete!\n";
+        if(original_levels.size()-1 > current_game){
+            current_game++;
+                food_count = 0;
+                snakePos.clear();
+                initialize();
+        }else{
+            game_over = true;
+        }
+        
         return;
     }
     

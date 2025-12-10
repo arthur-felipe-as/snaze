@@ -30,6 +30,7 @@ int main(int argc, char* argv[]) {
         SnakeGame snkg;
         snkg.set_current_lives(args.second.lives);
         snkg.set_total_food(args.second.food);
+        snkg.set_player_type(args.second.player_type);
         snkg.read_file(args.second.file_path);
         
         user::welcome(snkg.get_number_levels(), args.second.lives, args.second.food);

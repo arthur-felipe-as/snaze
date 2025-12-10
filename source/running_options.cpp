@@ -133,19 +133,6 @@ namespace user
             }
 
 
-            if(arg == "--playertype"){
-
-            if (i + 1 >= argc) 
-                {
-                    return { CLIParseExitCode::INVALID_ARGUMENT, result };
-                }
-
-                std::string type = argv[++i];
-
-                result.player_type = type;
-
-                continue;
-            }
 
             result.file_path = arg;        
         }
