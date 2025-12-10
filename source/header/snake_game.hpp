@@ -46,6 +46,7 @@ class SnakeGame{
     void set_current_lives(int number);
     int get_current_lives();
     
+    void erase_tile_spawn();
    
     Tile find_direction(Position next_move, Position head);
 

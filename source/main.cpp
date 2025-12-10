@@ -38,7 +38,7 @@ int main(int argc, char* argv[]) {
         
         std::cout << ">>> Press <ENTER> to start the game!\n";
         std::cin.get();
-
+        snkg.erase_tile_spawn();
         snkg.initialize();
         snkg.render();
         

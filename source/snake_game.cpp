@@ -59,6 +59,10 @@ int SnakeGame::get_current_game(){
     return current_game;
 }
 
+void SnakeGame::erase_tile_spawn(){
+    original_levels[current_game].setTile(snk.get_spaw_point(),BLANK);
+}
+
 Tile SnakeGame::find_direction(Position next_move, Position head){
     int dx = next_move.lin - head.lin;
     int dy = next_move.col - head.col;
