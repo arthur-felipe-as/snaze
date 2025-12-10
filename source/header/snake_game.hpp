@@ -17,7 +17,7 @@ class SnakeGame{
     int current_game = 0;
     int total_food = 10;      
     int current_lives = 5;
-    std::string player_type = "backtracking";    
+    std::string typeP;    
 
     bool game_over = false;
     
@@ -46,6 +46,7 @@ class SnakeGame{
     void set_current_lives(int number);
     int get_current_lives();
     
+    void erase_tile_spawn();
    
     Tile find_direction(Position next_move, Position head);
 

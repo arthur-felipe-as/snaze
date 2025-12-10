@@ -80,7 +80,7 @@ bool player::finds_solution(std::deque<Position> snakePos,std::set<Position> maz
 std::deque<Position> player::backtracking_maze(std::deque<Position> snakePos,
     std::deque<Position> move, std::set<Position> maze_solid, 
     std::set<Position> maze_passed, Position food, Level ll) {
-    
+  
     Position head = snakePos.front();
     
     if(head.lin == food.lin && head.col == food.col) {
@@ -155,7 +155,7 @@ std::deque<Position> player::backtracking_maze(std::deque<Position> snakePos,
 bool player::finds_solution_bfs(std::deque<Position> snakePos,
     std::set<Position> maze_solid, Position food, Level ll){
     
-
+        
     auto result = bfs_pathfind(snakePos, maze_solid, food, ll);
     
     if (!result.empty()) {
