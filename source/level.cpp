@@ -62,30 +62,67 @@ void Level::set_height(short new_height){
     height = new_height;
 }
 
+/**
+ * @brief Inserts position in maze_solid
+ * 
+ * @param p Position to be inserted
+ */
 void Level::insert_solid(Position p){
     maze_solid.insert(p);
 }
 
+/**
+ * @brief Erases a position from maze_solid 
+ * 
+ * @param p Position to be erased
+ */
 void Level::erase_solid(Position p){
     maze_solid.erase(p);
 }
 
+/**
+ * @brief Returns the maze_solid
+ * 
+ * @return std::set<Position> maze_solid
+ */
 std::set<Position> Level::get_maze_solid(){
     return maze_solid;
 }
 
+/**
+ * @brief Inserts position in maze_empty
+ * 
+ * @param p Position to be inserted
+ */
 void Level::insert_empty(Position p){
    maze_empty.insert(p);
 }
 
+/**
+ * @brief Erases a position from maze_empty 
+ * 
+ * @param p Position to be erased
+ */
 void Level::erase_empty(Position p){
     maze_empty.erase(p);
 }
 
+/**
+ * @brief Returns the maze_empty
+ * 
+ * @return std::set<Position> maze_empty
+ */
 std::set<Position> Level::get_maze_empty(){
     return maze_empty;
 }
 
+/**
+ * @brief Checks if a given position is solid
+ * 
+ * @param pos Position to be checked
+ * @return true if is solid
+ * @return false otherwise
+ */
 bool Level::check_colision(Position pos) const {
     if(maze_solid.find(pos) != maze_solid.end()){
         return true;
@@ -93,6 +130,11 @@ bool Level::check_colision(Position pos) const {
     return false;
 }
 
+/**
+ * @brief Creates a food in a random location
+ * 
+ * @return Position Position the food spawns in
+ */
 Position Level::create_food(){
     if(maze_empty.empty()){
         throw std::runtime_error("No empty positions available for food");
@@ -114,6 +156,12 @@ Position Level::create_food(){
     throw std::runtime_error("Failed to create food");
 }
 
+/**
+ * @brief Associates Positions of a snake with their respecitve tile enums
+ * 
+ * @param position_snake Deque with the positions of the snake
+ * @param direction Tile that represents the direction the snake is facing
+ */
 void Level::merge_snake(std::deque<Position> position_snake, Tile direction){
     for(size_t i = 0; i < position_snake.size(); ++i){
         short x = position_snake.at(i).lin;
@@ -127,6 +175,10 @@ void Level::merge_snake(std::deque<Position> position_snake, Tile direction){
     }
 }
 
+/**
+ * @brief Map that associates Tiles with the characters used to print it
+ * 
+ */
 std::map<Tile, std::string> tile_chara{
     {WALL,"█"}, {SNAKE_HEAD_UP, "V"}, {SNAKE_HEAD_DOWN, "Ʌ"}, 
     {SNAKE_HEAD_LEFT, ">"}, {SNAKE_HEAD_RIGHT, "<"}, {SPAWN, "&"},
@@ -134,6 +186,11 @@ std::map<Tile, std::string> tile_chara{
     {BLANK, " "}, {INVISIBLE_WALL, " "},
 };
 
+/**
+ * @brief Creates a string to print a level
+ * 
+ * @return std::string Level in string form
+ */
 std::string Level::print_level(){
     std::ostringstream oss;
     

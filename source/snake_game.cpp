@@ -4,6 +4,10 @@
 #include <fstream>
 #include <iostream>
 
+/**
+ * @brief Associates character in the .dat file to Tile enum
+ * 
+ */
 std::map<char, Tile> chara_tile{
     {'.',INVISIBLE_WALL},
     {' ', BLANK},
@@ -11,58 +15,116 @@ std::map<char, Tile> chara_tile{
     {'&',SPAWN},
 };
 
+/**
+ * @brief Changes the player type
+ * 
+ * @param type Type to be changed 
+ */
 void SnakeGame::set_player_type(std::string type){
     typeP = type;
 }
 
+/**
+ * @brief Returns the player type
+ * 
+ * @return std::string Player type in string
+ */
 std::string SnakeGame::get_player_type(){
     return typeP;
 }
 
+/**
+ * @brief Sets the game to over
+ * 
+ * @param over Boolean that determines if the game is over
+ */
 void SnakeGame::set_game_over(bool over){
     game_over = over;
 }
 
+/**
+ * @brief Returns if the game is over
+ */
 bool SnakeGame::get_game_over(){
     return game_over;
 }
 
+/**
+ * @brief Sets the total food number
+ * 
+ * @param number Number of foods to be set
+ */
 void SnakeGame::set_total_food(int number){
     total_food = number;
 }
 
+/**
+ * @brief Returns total food member
+ * 
+ * @return int Total foods
+ */
 int SnakeGame::get_total_food(){
     return total_food;
 }
 
+/**
+ * @brief Changes the current lives
+ * 
+ * @param number New number of lives
+ */
 void SnakeGame::set_current_lives(int number){
     current_lives = number;
 }
 
+/**
+ * @brief returns the current lives
+ */
 int SnakeGame::get_current_lives(){
     return current_lives;
 }
 
+/**
+ * @brief Changes the number of levels
+ */
 void SnakeGame::set_number_levels(int number){
     number_levels = number;
 }
 
+/**
+ * @brief Returns the number of levels
+ */
 int SnakeGame::get_number_levels(){
     return number_levels;
 }
 
+/**
+ * @brief Changes current game
+ */
 void SnakeGame::set_current_game(int current){
     current_game = current;
 }
 
+/**
+ * @brief Returns the current game
+ */
 int SnakeGame::get_current_game(){
     return current_game;
 }
 
+/**
+ * @brief Erases the spawn point
+ */
 void SnakeGame::erase_tile_spawn(){
     original_levels[current_game].setTile(snk.get_spaw_point(),BLANK);
 }
 
+/**
+ * @brief Returns the direction the snake is facing
+ * 
+ * @param next_move Move the snake is going to make
+ * @param head Position of the head of the snake
+ * @return Tile Tile of the direction of the snake
+ */
 Tile SnakeGame::find_direction(Position next_move, Position head){
     int dx = next_move.lin - head.lin;
     int dy = next_move.col - head.col;
@@ -75,6 +137,11 @@ Tile SnakeGame::find_direction(Position next_move, Position head){
     return SNAKE_HEAD_UP;
 }
 
+/**
+ * @brief Reads a file
+ * 
+ * @param path Path to the file to be read
+ */
 void SnakeGame::read_file(std::string path) {
     std::ifstream file(path);
     if(!file.is_open()){
@@ -147,6 +214,10 @@ void SnakeGame::read_file(std::string path) {
     set_number_levels(original_levels.size());
 }
 
+/**
+ * @brief Initializes the game
+ * 
+ */
 void SnakeGame::initialize(){
     std::deque<Position> snakePos;
     
@@ -186,6 +257,10 @@ void SnakeGame::initialize(){
     original_levels[current_game].merge_snake(snk.getSnake(), SNAKE_HEAD_RIGHT);
 }
 
+/**
+ * @brief Updates the state of the game
+ * 
+ */
 void SnakeGame::update(){
     
     if(pla.get_moves().size() == 0){
@@ -310,7 +385,7 @@ void SnakeGame::update(){
             if(!found_reachable){
                
                 original_levels[current_game].setTile(food_at, BLANK);
-                original_levels[current_game].insert_empty(food_at);
+                    _levels[current_game].insert_empty(food_at);
                 attempts++;
             }
         }
@@ -332,6 +407,10 @@ void SnakeGame::update(){
     }
 }
 
+/**
+ * @brief Renders the game
+ * 
+ */
 void SnakeGame::render(){
     std::cout << "\n\n";
     

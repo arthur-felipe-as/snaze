@@ -5,6 +5,7 @@
 
 namespace user
 {
+    
     std::pair<user::CLIParseExitCode, user::RunningOptions> parse_cli(int argc, char* argv[])
     {
         user::RunningOptions result{}; // Creates parse result.

@@ -31,6 +31,13 @@ void user::print(const std::string& message)  { std::cout << message; }
 */
 void user::printl(const std::string& message) { std::cout << message << '\n'; }
 
+/**
+ * @brief Prints the welcome message
+ * 
+ * @param numLevels Number of levels of the simulation
+ * @param numLives Number of lives of the simulation
+ * @param numFood Number of foods of the simulation
+ */
 void user::welcome(int numLevels,int numLives, int numFood){
     std::cout << "\n";
     std::cout << "  ---> Welcome to the classic Snake Game <---\n";

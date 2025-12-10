@@ -8,6 +8,11 @@
 #include <set>
 #include <algorithm>
 
+/**
+ * @brief Changes the moves member to m
+ * 
+ * @param m Deque of positions to be set
+ */
 void player::set_moves(std::deque<Position> m){
     moves = m;
 }
@@ -67,15 +72,15 @@ bool player::finds_solution(std::deque<Position> snakePos,std::set<Position> maz
 }
 
 /**
- * @brief 
+ * @brief Returns the path to a food
  * 
  * @param snakePos Positions of the snake
- * @param move Nem ideia tbm loool
+ * @param move Movimentos that are going to be returned
  * @param maze_solid Positions of the solid elements
- * @param maze_passed Sei la lol
+ * @param maze_passed Positions the snake has already passed
  * @param food Food position
  * @param ll Level to be played
- * @return std::deque<Position> Deque com os movimentos 
+ * @return std::deque<Position> Path to the food 
  */
 std::deque<Position> player::backtracking_maze(std::deque<Position> snakePos,
     std::deque<Position> move, std::set<Position> maze_solid, 
@@ -151,7 +156,16 @@ std::deque<Position> player::backtracking_maze(std::deque<Position> snakePos,
     return std::deque<Position>();
 }
 
-///////////////////////
+/**
+ * @brief Finds solution based on Breadth First Solution
+ * 
+ * @param snakePos Positions of the snake
+ * @param maze_solid Solid elements of the maze
+ * @param food Position of the food
+ * @param ll Level
+ * @return true If a solution is found
+ * @return false otherwise
+ */
 bool player::finds_solution_bfs(std::deque<Position> snakePos,
     std::set<Position> maze_solid, Position food, Level ll){
     
@@ -166,6 +180,15 @@ bool player::finds_solution_bfs(std::deque<Position> snakePos,
     return false;
 }
 
+/**
+ * @brief Returns the solution to the maze based on Breadth First Solution
+ * 
+ * @param snakePos Positions of the snake
+ * @param maze_solid Solid elements of the maze
+ * @param food Position of the food
+ * @param ll Level
+ * @return std::deque<Position> Path to the food 
+ */
 std::deque<Position> player::bfs_pathfind(std::deque<Position> snakePos,
     std::set<Position> maze_solid, Position food, Level ll) {
     
