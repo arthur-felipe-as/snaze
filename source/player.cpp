@@ -2,6 +2,9 @@
 #include "header/level.hpp"
 #include <deque>
 #include <iostream>
+#include <algorithm>
+#include <iostream>
+#include <queue>
 #include <set>
 #include <algorithm>
 
@@ -48,13 +51,13 @@ Position player::get_next_move(){
  * @return true if there is a solution
  * @return false if there isn't
  */
-bool player::finds_solution(std::deque<Position> snakePos,std::set<Position> maze_solid, Position food, Level lv){
+bool player::finds_solution(std::deque<Position> snakePos,std::set<Position> maze_solid, Position food, Level ll){
 
     std::set<Position> maze_passed;
     std::deque<Position> move;
-    
-    auto result = backtracking_maze(snakePos,move,maze_solid,maze_passed,food, lv);
-
+   
+    auto result = backtracking_maze(snakePos,move,maze_solid,maze_passed,food, ll);
+   
     if (!result.empty()) {
         set_moves(result);
         return true;
@@ -142,6 +145,123 @@ std::deque<Position> player::backtracking_maze(std::deque<Position> snakePos,
         
         if(!result.empty()) {
             return result;
+        }
+    }
+   
+    return std::deque<Position>();
+}
+
+///////////////////////
+bool player::finds_solution_bfs(std::deque<Position> snakePos,
+    std::set<Position> maze_solid, Position food, Level ll){
+    
+    // Try BFS first (usually much faster)
+    auto result = bfs_pathfind(snakePos, maze_solid, food, ll);
+    
+    if (!result.empty()) {
+        set_moves(result);
+        return true;
+    }
+    
+    return false;
+}
+
+std::deque<Position> player::bfs_pathfind(std::deque<Position> snakePos,
+    std::set<Position> maze_solid, Position food, Level ll) {
+    
+    struct State {
+
+        Position head;
+
+        std::deque<Position> path;
+
+        std::deque<Position> snake;
+        std::set<Position> solid;
+
+    };
+    
+    std::queue<State> q;
+
+    std::set<Position> visited;
+
+    
+
+    State initial;
+    initial.head = snakePos.front();
+    initial.snake = snakePos;
+
+    initial.solid = maze_solid;
+
+    
+        q.push(initial);
+
+        visited.insert(initial.head);
+        
+        int dirLin[4] = {1, -1, 0, 0};
+
+        int dirCol[4] = {0, 0, 1, -1};
+        
+        int iterations = 0;
+        int max_iterations = 10000;
+        
+        while(!q.empty() && iterations < max_iterations) {
+            iterations++;
+
+            State current = q.front();
+
+            q.pop();
+            
+    
+            if(current.head.lin == food.lin && current.head.col == food.col) {
+                return current.path;
+            }
+            
+            for(int i = 0; i < 4; ++i) {
+
+                Position next;
+                next.lin = current.head.lin + dirLin[i];
+
+                next.col = current.head.col + dirCol[i];
+                
+    
+                if(next.lin < 0 || next.lin >= ll.check_height()) continue;
+                if(next.col < 0 || next.col >= ll.check_width()) continue;
+                
+
+                if(visited.count(next)) continue;
+
+
+                
+                Tile tile = ll.at(next);
+
+                if(tile == WALL || tile == INVISIBLE_WALL) continue;
+        
+
+                if(current.solid.count(next)) {
+                    bool is_tail = (current.snake.size() > 0 && 
+                                next.lin == current.snake.back().lin && 
+                                next.col == current.snake.back().col);
+
+                    if(!is_tail) continue;
+                }
+        
+                State next_state;
+                next_state.head = next;
+
+                next_state.path = current.path;
+                next_state.path.push_back(next);
+                
+        
+                next_state.snake = current.snake;
+                next_state.snake.pop_back();
+                next_state.snake.push_front(next);
+            
+            next_state.solid = current.solid;
+            next_state.solid.erase(current.snake.back());
+            next_state.solid.insert(next);
+            
+            visited.insert(next);
+            q.push(next_state);
         }
     }
     

@@ -16,7 +16,8 @@ class SnakeGame{
     int number_levels = 0;
     int current_game = 0;
     int total_food = 10;      
-    int current_lives = 5;    
+    int current_lives = 5;
+    std::string player_type = "backtracking";    
 
     bool game_over = false;
     
@@ -27,6 +28,8 @@ class SnakeGame{
     Level level;
     player pla;
 
+    void set_player_type(std::string type);
+    std::string get_player_type();
 
     void set_game_over(bool over);
     bool get_game_over();
