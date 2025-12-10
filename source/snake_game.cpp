@@ -181,6 +181,7 @@ void SnakeGame::initialize(){
 }
 
 void SnakeGame::update(){
+    
     if(pla.get_moves().size() == 0){
         game_over = true;
         std::cout << "\nNo moves left!\n";
