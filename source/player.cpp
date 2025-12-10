@@ -155,7 +155,7 @@ std::deque<Position> player::backtracking_maze(std::deque<Position> snakePos,
 bool player::finds_solution_bfs(std::deque<Position> snakePos,
     std::set<Position> maze_solid, Position food, Level ll){
     
-    // Try BFS first (usually much faster)
+
     auto result = bfs_pathfind(snakePos, maze_solid, food, ll);
     
     if (!result.empty()) {
