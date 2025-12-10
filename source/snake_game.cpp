@@ -241,8 +241,15 @@ void SnakeGame::update(){
     
 
     if(food_count >= get_total_food()){
-        game_over = true;
         std::cout << "\nLevel Complete!\n";
+        if(current_game < playable_levels.size()){
+            current_game++;
+            food_count = 0;
+            initialize();
+        }
+        else{
+            game_over = true;
+        }
         return;
     }
     
@@ -287,7 +294,6 @@ void SnakeGame::update(){
             } else {
                 std::cout << "Respawning...\n";
                 original_levels[current_game] = playable_levels[current_game];
-                food_count = 0;
                 snakePos.clear();
                 initialize();
             }

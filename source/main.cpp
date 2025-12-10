@@ -5,6 +5,7 @@
 
 #include <iostream>
 #include <cstdlib> 
+#include <cstring>
 #include <ctime>
 #include <chrono>
 #include <thread>
@@ -62,7 +63,14 @@ int main(int argc, char* argv[]) {
         }
         
     } catch (const std::exception& e) {
-        std::cerr << "Error: " << e.what() << std::endl;
+        std::cerr << "Error: ";
+        if(strcmp(e.what(), "map::at") == 0){
+            std::cout << "Unknown character on one of the maps" << std::endl;
+        }
+        else{
+            std::cerr << e.what() << std::endl;
+        }
+        
         return EXIT_FAILURE;
     }
 

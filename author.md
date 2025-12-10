@@ -12,7 +12,7 @@ Preencha os dados abaixo para identificar a autoria do trabalho.
 
 - [ ] Simulador apenas sugere direções randômicas para cobra (10 pontos)
 OU
-- [ ] Simulador direciona a cobra corretamente para a comida (50 pontos)
+- [x] Simulador direciona a cobra corretamente para a comida (50 pontos)
 
 - [ ] Apresentar e manipula corretamente os estados da simulação (30 pontos)
 
