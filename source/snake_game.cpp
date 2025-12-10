@@ -12,11 +12,11 @@ std::map<char, Tile> chara_tile{
 };
 
 void SnakeGame::set_player_type(std::string type){
-    player_type = type;
+    typeP = type;
 }
 
 std::string SnakeGame::get_player_type(){
-    return player_type;
+    return typeP;
 }
 
 void SnakeGame::set_game_over(bool over){
@@ -162,9 +162,11 @@ void SnakeGame::initialize(){
         temp_solid.insert(seg);
     }
     bool found;
-    if(player_type == "backtracking"){
+    if(get_player_type() == "backtracking"){
+      
          found = pla.finds_solution(snakePos,original_levels[current_game].get_maze_solid(),food_at,original_levels[current_game]);
-    }else if(player_type == "bfs"){
+    }else if(get_player_type() == "bfs"){
+
          found = pla.finds_solution_bfs(snakePos,original_levels[current_game].get_maze_solid(),food_at,original_levels[current_game]);
     }else{
         std::__throw_out_of_range("Player Type Invalid!!!");
@@ -287,11 +289,17 @@ void SnakeGame::update(){
             for(const auto& seg : snakePos){
                 temp_solid.insert(seg);
             }
-      
-            found_reachable = pla.finds_solution(snakePos,
+                if(get_player_type() == "backtracking"){
+                    found_reachable = pla.finds_solution(snakePos,
+                                                    temp_solid,
+                                                    food_at,
+                                                    original_levels[current_game]);
+                }else if(get_player_type() == "bfs"){
+                     found_reachable = pla.finds_solution_bfs(snakePos,
                                                temp_solid,
                                                food_at,
                                                original_levels[current_game]);
+                }
             
             if(!found_reachable){
                
