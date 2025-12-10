@@ -14,7 +14,7 @@ void user::help_screen()
     std::cout << "    --fps <num>     Number of frames (board) presented per second.\n";
     std::cout << "    --lives <num>     Number of lives the snake shall have. Default = 5.\n";
     std::cout << "    --food <num>     Number of food pallets for the entire simulation. Default = 10.\n";
-    std::cout << "    --playertype <type>     Type of snake intelligence: random, backtracking. Default = backtracking.\n";
+    std::cout << "    --playertype <type>     Type of snake intelligence: backtracking, bfs. Default = backtracking.\n";
 }
 
 /**
