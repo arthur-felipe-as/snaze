@@ -385,7 +385,7 @@ void SnakeGame::update(){
             if(!found_reachable){
                
                 original_levels[current_game].setTile(food_at, BLANK);
-                    _levels[current_game].insert_empty(food_at);
+                original_levels[current_game].insert_empty(food_at);
                 attempts++;
             }
         }
