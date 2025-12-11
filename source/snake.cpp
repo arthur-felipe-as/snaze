@@ -33,13 +33,6 @@ Tile snake::getDirection()
     return direction;
 }
 
-void snake::set_spaw_point(Position pos){
-    spawn_point = pos;
-}
-
-Position snake::get_spaw_point(){
-    return spawn_point;
-}
 
 // FIXED: No coordinate swapping - keep consistent
 void snake::bornSnake(std::deque<Position>& posnake, Position dir)

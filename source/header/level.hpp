@@ -21,6 +21,7 @@ class Level{
     std::array<std::array<Tile,max_dimension>,max_dimension> maze_matrix; //Matrix representing the maze
     std::set<Position> maze_solid; //Set that has the position of everything solid except the tail of the snake
     std::set<Position> maze_empty; //Set that has the position of everything empty
+    Position spawn_point;
     bool in_range(Position p);
     
     public:
@@ -29,6 +30,10 @@ class Level{
     void setTile(Position p, Tile t);
     void set_width(short new_width);
     void set_height(short new_height);
+
+
+    void set_spaw_point(Position pos);
+    Position get_spaw_point();
     
     std::set<Position> get_maze_solid();
     std::set<Position> get_maze_empty();

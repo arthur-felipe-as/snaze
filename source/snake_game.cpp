@@ -115,7 +115,11 @@ int SnakeGame::get_current_game(){
  * @brief Erases the spawn point
  */
 void SnakeGame::erase_tile_spawn(){
-    original_levels[current_game].setTile(snk.get_spaw_point(),BLANK);
+    Position spawn_position = original_levels[current_game].get_spaw_point();
+    if(original_levels[current_game].at(spawn_position) == SPAWN){
+        original_levels[current_game].setTile(spawn_position ,BLANK);
+    }
+    
 }
 
 /**
@@ -192,7 +196,7 @@ void SnakeGame::read_file(std::string path) {
                 Tile t = chara_tile.at(line[j]);
                 
                 if(t == SPAWN){
-                    snk.set_spaw_point(posi);
+                    level.set_spaw_point(posi);
                     level.insert_empty(posi);
                 } else if(t == WALL || t == INVISIBLE_WALL){
                     level.insert_solid(posi);
@@ -220,9 +224,11 @@ void SnakeGame::read_file(std::string path) {
  */
 void SnakeGame::initialize(){
     std::deque<Position> snakePos;
-    
 
-    snk.bornSnake(snakePos, snk.get_spaw_point());
+    if (snakePos.size() != 0)
+        pla.set_next_move(snakePos.at(0));
+
+    snk.bornSnake(snakePos, original_levels[current_game].get_spaw_point());
     
    
     original_levels[current_game].insert_solid(snakePos.front());
@@ -230,7 +236,6 @@ void SnakeGame::initialize(){
     
    
     Position food_at = original_levels[current_game].create_food();
-    
     
     auto temp_solid = original_levels[current_game].get_maze_solid();
     for(const auto& seg : snakePos){
@@ -262,6 +267,7 @@ void SnakeGame::initialize(){
  * 
  */
 void SnakeGame::update(){
+    erase_tile_spawn();
     
     if(pla.get_moves().size() == 0){
         game_over = true;
@@ -412,6 +418,7 @@ void SnakeGame::update(){
  * 
  */
 void SnakeGame::render(){
+    if(game_over){return;}
     std::cout << "\n\n";
     
     std::cout << "Lives: ";

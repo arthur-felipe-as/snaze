@@ -19,7 +19,7 @@ class snake
     * @brief Snake body positions (head = front, tail = back).
     */
     std::deque<Position> position_snake;
-    Position spawn_point;
+
     Tile direction;
  
     
@@ -44,10 +44,6 @@ class snake
     * @brief Get the direction of the snake. 
     */
     Tile getDirection();
-
-    void set_spaw_point(Position pos);
-
-    Position get_spaw_point();
 
     void bornSnake(std::deque<Position>& posnake,Position pos);
     /** 

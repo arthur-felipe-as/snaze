@@ -132,7 +132,7 @@ std::deque<Position> player::backtracking_maze(std::deque<Position> snakePos,
                           next.col == snakePos.back().col);
             if(!is_tail) continue;
         }
-        
+         
 
         auto new_snake = snakePos;
         new_snake.pop_back();

@@ -28,6 +28,14 @@ Tile Level::at(Position p) const {  // Added const
     return maze_matrix[p.lin][p.col];
 }
 
+void Level::set_spaw_point(Position pos){
+    spawn_point = pos;
+}
+
+Position Level::get_spaw_point(){
+    return spawn_point;
+}
+
 /*!
 * Changes the value on a given position
     @param p Position (lin,col) that will be changed
